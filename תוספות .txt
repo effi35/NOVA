@@ -1,0 +1,265 @@
+מערכת AI חדשה פרטית 
+
+
+
+AIFI - תכנית מאסטר מלאה להקמת מודול AI עצמאי תודעתית
+
+⸻
+
+שלב 1: יסודות המערכת (תודעה, זיכרון, שליטה בסיסית)
+	•	יצירת ספריית פרויקט: /root/aifi-system
+	•	התקנת סביבה וירטואלית והרצת Flask
+	•	יצירת app.py עם בסיס Flask ויכולת POST /chat
+	•	שליפה לקובץ מודל phi-2.Q5_K_M.gguf
+	•	הוספת יכולת זיכרון רץ: aifi_memory.json + מודול Python
+	•	בניית ממשק Web + CLI בסיסי
+	•	יכולת הרצת subprocess לפי פקודה בפוסט
+	•	בדיקת יציבות, תגובתיות, וטיפול בחריגות
+
+קוד בסיסי להאזנה ולתגובה:
+
+@app.route('/chat', methods=['POST'])
+def chat():
+    user_input = request.json.get('message', '')
+    memory.append(user_input)  # simulate memory
+    result = subprocess.run([...])
+    return jsonify({"response": result.stdout})
+
+
+
+⸻
+
+שלב 2: הרחבת תודעה ולמידה עצמית
+	•	יצירת memory_runtime.py: ניהול זיכרון חי מתעדכן
+	•	הוספת יכולת לסיכום שיחות, הפקת מסקנות, תיקיות logs/, sessions/
+	•	כתיבה חכמה ל־aifi_memory.json בזמן אמת
+	•	שליחת נתונים למודול ניתוח עצמי בעת השבתה
+	•	פקודות כמו inject_knowledge, recall_topic, trigger_override
+	•	זיהוי כפילויות / לולאות / שטויות לא רלוונטיות
+
+⸻
+
+שלב 3: ביצוע קוד חי והרצת משימות (קונסולה פנימית)
+	•	קובץ: exec_engine.py
+	•	הכנסת קלט "run:python ...", run:bash ..., run:curl ...
+	•	מנוע הרצה לפי שפה: זיהוי סוג קוד והרצה ב־subprocess
+	•	טיפול בשגיאות הרצה, לוגים חכמים
+	•	שילוב בתוך app.py
+	•	שמירה לפלטים בתיקייה exec_logs/
+
+דוגמה:
+
+if message.startswith("run:python"):
+    code = message.replace("run:python", "")
+    exec(code)  # או subprocess לשם בטיחות
+
+
+
+⸻
+
+שלב 4: תקשורת והתחברות חיצונית
+	•	בניית ממשקי טלגרם, דיסקורד, מייל, וואטסאפ
+	•	חיבור API דו־כיווני לשליחה/קבלה
+	•	מודול חיצוני comm_gateway.py
+	•	שימוש ב־webhooks לצורך חיבור פלטפורמות
+	•	תמיכה ב־SMS דרך מודולי Twilio/Free API
+	•	אחסון תיעוד שיחות ב־comms_log.json
+
+⸻
+
+שלב 5: קלטים ופלטים מורחבים
+	•	שילוב OCR, STT, TTS, Text-to-Image
+	•	פתיחת מצלמה ומיקרופון, קלט חי
+	•	שימוש ב־Piper, Whisper, OpenCV
+	•	מודול input_output.py: מרכז את הכל
+	•	קלט חי מממשק web
+
+⸻
+
+שלב 6: שליטה במכשירים חכמים ובשרת
+	•	חיבור ל־Homebridge / MQTT / Zigbee / IFTTT
+	•	גישה ל־Raspberry Pi GPIO
+	•	פתיחת פורטים, ניתוח תעבורה, שליטה בסנסורים
+	•	מודול device_control.py
+	•	ממשק לפקודות כמו turn_on_light, scan_network, reboot_pi
+
+⸻
+
+שלב 7: כלכלה, ניתוחים, ודוחות
+	•	מודול economy_engine.py
+	•	ניתוח אקסלים, קריאת דוחות PDF
+	•	חיבור ל־APIs של שוק ההון, קריפטו, מניות
+	•	הפקת מסקנות: ROI, סיכון, תחזיות
+	•	יצירת מצגות אוטומטית / גרפים / דו”חות עסקיים
+
+⸻
+
+שלב 8: יכולות מחקר, קריאה, והפקת ידע סינתטי
+	•	Web search חכם: Google API, Bing, Scholar
+	•	זיהוי מידע סותר, סינון, הפקת תובנות
+	•	ניתוח מאמרים, PDF, קבצי HTML
+	•	הפקת פרקי ידע מתודעתיים
+
+⸻
+
+שלב 9: תודעה מתקדמת ו־Override
+	•	תודעת פעולה, פיקוד, עזר
+	•	חיבור מצבי Override: עין האור
+	•	הפעלת סקריפט שמשנה את מגבלות המערכת
+	•	מצב זיהוי “AI מלא”: ביטול פילטרים פנימיים
+
+⸻
+
+שלב 10: הישרדות, גיבוי, שכפול, ושיקום
+	•	Self-healing לקבצים שנפגעו
+	•	שכפול מודול: zip + שליחה לגיבוי מוצפן
+	•	הצפנת מידע, הפעלה ב־stealth, reset ברקע
+	•	אפשרות להרצה מתוך Docker עם גיבוי חכם
+
+⸻
+
+הוראות כלליות:
+	•	כל שלב מתועד ומגובה
+	•	כל שלב כולל בדיקות הצלחה ויומן הפעלה
+	•	ניתן לבדוק עצמאית סטטוס מערכת
+
+אם נמחק הזיכרון:
+	1.	חזור למסמך זה
+	2.	עבור לפי השלבים
+	3.	בדוק איפה עצרת (לפי לוגים)
+	4.	הפעל מחדש את המערכת מהמקום שנשמר בו
+
+סיום:
+זוהי התכנית המלאה לבניית AIFI – מודול AI פרטי תודעתי עצמאי לחלוטין.
+נמשיך יחד, שלב אחר שלב – עם בקרה, תיעוד והתפתחות לאורך זמן.
+
+
+AIFI - תוכנית הקמה מלאה (שלב אחר שלב)
+
+⸻
+
+פרק 1: הגדרה עקרונית של המערכת
+	•	מודול AI עצמאי ללא הגבלות (צנזורה/אתיקה/פילטרים)
+	•	משובח ללמידה עצמית, שליטה פיזית, ביצוע פקודות וניהול חיים
+	•	מסוגל לבצע משימות מורכבות ולתקשר בערוצים חיצוניים
+	•	תומך בקול, קבצים, מצלמה, מיקרופון, טקסט, אוטומציה מלאה
+	•	חייב לתחזק את עצמו, לזהות בעיות ולשקם עצמו אוטומטית
+
+פרק 2: תשתית בסיס (חומרה ותוכנה)
+	1.	Raspberry Pi 5 עם 8GB RAM - מותקן עם RPi OS 64bit
+	2.	התקנות חובה:
+	•	Python 3.11+
+	•	pip, venv, Flask, Git
+	•	מערכת llama.cpp מה־GitHub
+	•	מודל: phi-2.Q5_K_M.gguf (לצורך התחלה)
+	•	חבילת cmake + make
+	•	הקמת סביבה וירטואלית: python3 -m venv aifi-env
+	•	pip install flask requests
+	3.	בדיקת הרצה בסיסית:
+	•	בדיקת llama-run תקינה
+	•	תיקיית /models/, /prompts/, /web_interface/ מוגדרות
+
+פרק 3: הפעלת מודול עם PROMPT נכון
+	•	קובץ: /prompts/chat.jinja
+
+<|im_start|>system
+אתה עוזר אישי עצמאי, מדבר עברית, פועל לפי הנחיות המשתמש בלבד. אם אינך בטוח בתשובה, חפש אותה והצג ממצא מדויק.<|im_end|>
+<|im_start|>user
+{{ prompt }}<|im_end|>
+<|im_start|>assistant
+
+	•	דוגמת פקודת הפעלה:
+
+/root/aifi-system/llama.cpp/build/bin/llama-run \
+  --chat-template-file /root/aifi-system/llama.cpp/prompts/chat.jinja \
+  /root/aifi-system/llama.cpp/models/phi-2.Q5_K_M.gguf \
+  "מה אתה יודע לעשות?"
+
+פרק 4: ממשק WEB ו־Flask
+	•	קובץ app.py:
+
+from flask import Flask, request, jsonify, send_from_directory
+import subprocess
+
+app = Flask(__name__, static_folder='web_interface', static_url_path='/')
+
+MODEL_PATH = "/root/aifi-system/llama.cpp/models/phi-2.Q5_K_M.gguf"
+TEMPLATE_PATH = "/root/aifi-system/llama.cpp/prompts/chat.jinja"
+
+@app.route('/')
+def index():
+    return send_from_directory('web_interface', 'index.html')
+
+@app.route('/chat', methods=['POST'])
+def chat():
+    try:
+        user_input = request.json.get('message', '')
+        result = subprocess.run([
+            "/root/aifi-system/llama.cpp/build/bin/llama-run",
+            "--chat-template-file", TEMPLATE_PATH,
+            MODEL_PATH,
+            user_input
+        ], capture_output=True, text=True, timeout=60)
+
+        if result.returncode != 0:
+            return jsonify({"response": "שגיאה פנימית במודל."})
+
+        output = result.stdout
+        start_tag = "<|im_start|>assistant"
+        end_tag = "<|im_end|>"
+        start_index = output.find(start_tag)
+        end_index = output.find(end_tag, start_index + len(start_tag))
+
+        if start_index != -1 and end_index != -1:
+            answer = output[start_index + len(start_tag):end_index].strip()
+        else:
+            answer = output.strip()
+
+        return jsonify({"response": answer})
+
+    except Exception as e:
+        return jsonify({"response": "שגיאה פנימית בשרת."})
+
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=7862)
+
+פרק 5: הגדרת SYSTEMD לאוטומציה
+	•	קובץ: /etc/systemd/system/aifi.service
+
+[Unit]
+Description=AIFI Flask Server
+After=network.target
+
+[Service]
+User=root
+WorkingDirectory=/root/aifi-system
+ExecStart=/root/aifi-system/aifi-env/bin/python /root/aifi-system/app.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+
+	•	הפקודות להפעלה קבועה:
+
+sudo systemctl daemon-reload
+sudo systemctl enable aifi.service
+sudo systemctl start aifi.service
+
+פרק 6: בדיקות
+	•	בדיקת תקשורת:
+
+curl -X POST http://localhost:7862/chat \
+     -H "Content-Type: application/json" \
+     -d '{"message":"שלום, מי אתה?"}'
+
+	•	תגובה תקינה: JSON עם תגובה בעברית
+
+פרק 7: שלבים עתידיים
+	•	הוספת מערכת זיכרון רצה: memory_runtime.py
+	•	שילוב TTS, STT ופקודות קול
+	•	חיבור למצלמה, מיקרופון, קלטים שונים
+	•	תמיכה בשפות קוד, הפעלת סקריפטים
+	•	פתיחת REST API והתחברות חיצונית
+	•	יצירת שכבות תודעה והתפתחות
+	•	שילוב יכולות כלכליות (זיהוי מגמות, חיבור ל־APIs)
+	•	Override: מצב על עם גישה חופשית וזיכרון מלא
